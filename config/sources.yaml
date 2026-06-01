@@ -1,0 +1,93 @@
+# 一手数据源配置
+# 每个源的 schedule 字段规划给调度器使用，V1 阶段暂不生效
+
+sources:
+  fangdi:
+    name: 上海网上房地产
+    url: https://fangdi.com.cn
+    type: web_scrape
+    category: housing
+    enabled: false
+    schedule: daily
+    notes: "❌ DNS不可达，待解决网络问题"
+
+  zjw:
+    name: 上海市住建委
+    url: https://zjw.sh.gov.cn
+    type: web_scrape
+    category: policy
+    enabled: true
+    schedule: weekly
+    notes: "⚠️ 部分可用，统计/政策栏目路径需补充调研"
+
+  tjj:
+    name: 上海市统计局
+    url: https://tjj.sh.gov.cn
+    type: web_scrape
+    category: macro_economy
+    enabled: true
+    schedule: monthly
+    notes: "✅ 已验证：年度公报+季度GDP+月度工业生产"
+
+  landchina:
+    name: 上海土地市场
+    url: https://www.landchina.com
+    type: dynamic_scrape
+    category: land
+    enabled: true
+    schedule: weekly
+    notes: "✅ 可达，Playwright 采集（headless 可用）"
+
+  fapai:
+    name: 阿里法拍房
+    url: https://sf.taobao.com
+    type: dynamic_scrape
+    category: housing
+    enabled: true
+    schedule: weekly
+    notes: "✅ 可达，Playwright 采集上海住宅法拍"
+
+  creprice:
+    name: 中国房价行情网
+    url: https://www.creprice.cn
+    type: dynamic_scrape
+    category: housing
+    enabled: true
+    schedule: weekly
+    notes: "✅ 上海16区整租单价+总价+回报率（需手动过一次验证码保存cookie）"
+
+  gjj:
+    name: 上海住房公积金管理中心
+    url: https://gjj.shanghai.gov.cn
+    type: web_scrape
+    category: policy
+    enabled: false
+    schedule: monthly
+    notes: "❌ DNS 不可达（需国内 IP），暂用央行房贷利率替代"
+
+  pbc:
+    name: 中国人民银行
+    url: http://www.pbc.gov.cn
+    type: web_scrape
+    category: finance
+    enabled: true
+    schedule: monthly
+    notes: "✅ 已验证：LPR月度公告+房贷季度利率"
+
+  beike:
+    name: 贝壳找房
+    url: https://sh.ke.com
+    type: web_scrape
+    category: housing
+    enabled: true
+    schedule: daily
+    notes: "✅ API可用：社区成交均价趋势（40个社区），无需Playwright"
+
+  lianjia:
+    name: 链家上海
+    url: https://sh.lianjia.com
+    type: dynamic_scrape
+    category: housing
+    enabled: false
+    schedule: daily
+    notes: "⚠️ 需 Playwright 绕过 CAPTCHA（Chromium 下载中）"

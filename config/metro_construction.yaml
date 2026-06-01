@@ -1,0 +1,94 @@
+# 上海轨道交通在建/规划线路 (2026年)
+# 数据来源：
+# - 上海市轨道交通第三期建设规划(2018-2023)调整方案
+#   https://ghzyj.sh.gov.cn/nw2268/
+# - 上海市城市轨道交通近期建设规划(2024-2030)
+# - 各线路工程设计公示 (ghzyj.sh.gov.cn/nw2268/)
+# - 上海地铁官网建设进度: https://service.shmetro.com/
+#
+# 每条线路标注途经的行政区及当前建设状态
+
+metro_lines:
+  19号线:
+    districts: [宝山, 虹口, 浦东, 徐汇, 闵行]
+    status: "在建"
+    stations: 34
+    length_km: 46.2
+    source: "https://ghzyj.sh.gov.cn/nw2268/20240301/...19号线选线专项规划"
+    note: "贯穿南北的骨干线，连接宝山站-北外滩-陆家嘴-前滩-三林-闵行"
+
+  20号线:
+    districts: [普陀, 静安, 虹口, 杨浦]
+    status: "在建"
+    stations: 21
+    length_km: 19.8
+    source: "https://ghzyj.sh.gov.cn/nw2268/20230901/...20号线一期选线规划"
+    note: "东西走廊，连接桃浦-大宁-五角场"
+
+  21号线:
+    districts: [浦东]
+    status: "在建"
+    stations: 29
+    length_km: 42.0
+    source: "https://ghzyj.sh.gov.cn/nw2268/20230601/...21号线选线规划"
+    note: "浦东内部纵贯线，连接外高桥-金桥-张江-迪士尼-临港方向"
+
+  23号线:
+    districts: [闵行, 徐汇]
+    status: "在建"
+    stations: 22
+    length_km: 28.0
+    source: "https://ghzyj.sh.gov.cn/nw2268/20231201/...23号线选线规划"
+    note: "连接上海南站-漕河泾-紫竹-闵行开发区"
+
+  12号线西延伸:
+    districts: [松江]
+    status: "在建"
+    stations: 6
+    length_km: 16.2
+    source: "https://ghzyj.sh.gov.cn/nw2268/20240601/...12号线西延伸选线规划"
+    note: "松江新城连接市区的新通道"
+
+  13号线西延伸:
+    districts: [青浦, 闵行]
+    status: "在建"
+    stations: 5
+    length_km: 9.6
+    source: "https://ghzyj.sh.gov.cn/nw2268/20231101/...13号线西延伸选线规划"
+    note: "连接虹桥枢纽-国家会展中心-前湾地区"
+
+  15号线南延伸:
+    districts: [奉贤]
+    status: "在建"
+    stations: 4
+    length_km: 10.3
+    source: "https://ghzyj.sh.gov.cn/nw2268/20240101/...15号线南延伸选线规划"
+    note: "奉贤新城连接市区的第二通道"
+
+  示范区线:
+    districts: [青浦]
+    status: "在建"
+    stations: 9
+    length_km: 52.4
+    source: "https://ghzyj.sh.gov.cn/nw2268/20230501/...示范区线选线规划"
+    note: "长三角一体化示范区城际铁路，连接虹桥-青浦-吴江-嘉善"
+
+  南汇支线:
+    districts: [浦东]
+    status: "在建"
+    stations: 6
+    length_km: 34.8
+    source: "https://ghzyj.sh.gov.cn/nw2268/20231001/...南汇支线选线规划"
+    note: "连接浦东枢纽(上海东站)-临港新片区"
+
+  崇明线:
+    districts: [浦东, 崇明]
+    status: "在建"
+    stations: 8
+    length_km: 43.0
+    source: "https://ghzyj.sh.gov.cn/nw2268/20230101/...崇明线选线规划"
+    note: "崇明首条轨交，连接金桥-长兴岛-崇明陈家镇"
+
+# 更新说明：
+# 线路规划随审批进度更新，参考 ghzyj.sh.gov.cn/nw2268/ 发布的最新选线专项规划公示
+# 建设进度参考上海地铁官网 https://service.shmetro.com/

@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"import requests; print\\('requests ok'\\)\")",
+      "Bash(python -c \"import bs4; print\\('bs4 ok'\\)\")",
+      "Bash(python -c \"import yaml; print\\('yaml ok'\\)\")",
+      "Bash(pip install *)",
+      "Bash(python *)",
+      "Bash(Select-String -Pattern '\\(本次新增|库内总计|已存在\\)')",
+      "Bash(pip show *)"
+    ]
+  }
+}

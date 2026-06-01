@@ -1,0 +1,143 @@
+# 监控指标定义
+# 每个指标绑定一个数据源，用于日报的异常检测
+#
+# 阈值类型:
+#   threshold_change_bp: 绝对变化阈值（基点，仅适用于百分比指标）
+#   threshold_change_pct: 相对变化阈值（百分比）
+#   threshold_absolute: 绝对值阈值
+#   threshold_stale_days: 数据过期天数阈值（超过此天数未更新视为异常）
+
+indicators:
+  # ── 信贷环境 ──
+  - id: lpr_5y
+    name: 5年期LPR
+    source: pbc
+    unit: "%"
+    threshold_change_bp: 5
+    threshold_stale_days: 45
+
+  - id: lpr_1y
+    name: 1年期LPR
+    source: pbc
+    unit: "%"
+    threshold_change_bp: 5
+    threshold_stale_days: 45
+
+  - id: housing_loan_rate
+    name: 个人住房贷款加权平均利率
+    source: pbc
+    unit: "%"
+    threshold_change_bp: 10
+    threshold_stale_days: 120
+
+  # ── 上海房价指数 ──
+  - id: new_home_price_index
+    name: 上海新建商品住宅价格指数（上年=100）
+    source: tjj
+    unit: "指数"
+    threshold_change_pct: 3
+    threshold_stale_days: 400
+
+  - id: second_hand_price_index
+    name: 上海二手住宅价格指数（上年=100）
+    source: tjj
+    unit: "指数"
+    threshold_change_pct: 3
+    threshold_stale_days: 400
+
+  # ── 宏观经济 ──
+  - id: gdp_growth
+    name: 上海GDP同比增速
+    source: tjj
+    unit: "%"
+    threshold_change_bp: 50
+    threshold_stale_days: 400
+
+  - id: cpi
+    name: 上海CPI（上年=100）
+    source: tjj
+    unit: "指数"
+    threshold_change_pct: 1
+    threshold_stale_days: 400
+
+  - id: population
+    name: 上海常住人口
+    source: tjj
+    unit: "万人"
+    threshold_change_pct: 1
+    threshold_stale_days: 400
+
+  # ── 贝壳社区价格 ──
+  - id: beike_avg_price
+    name: 贝壳社区均价（采样聚合）
+    source: beike
+    unit: "元/平"
+    threshold_change_pct: 5
+    threshold_stale_days: 45
+
+  - id: beike_median_price
+    name: 贝壳社区中位数价格
+    source: beike
+    unit: "元/平"
+    threshold_change_pct: 5
+    threshold_stale_days: 45
+
+  # ── 土地市场 ──
+  - id: new_start_area
+    name: 住宅新开工面积
+    source: tjj
+    unit: "万平方米"
+    threshold_change_pct: 20
+    threshold_stale_days: 120
+
+  - id: housing_sales_area
+    name: 住宅销售面积
+    source: tjj
+    unit: "万平方米"
+    threshold_change_pct: 15
+    threshold_stale_days: 120
+
+  - id: market_home_avg_price
+    name: 市场化新建住宅均价
+    source: tjj
+    unit: "元/平"
+    threshold_change_pct: 5
+    threshold_stale_days: 400
+
+  # ── 月度高频 ──
+  - id: cpi_yoy
+    name: CPI同比
+    source: tjj
+    unit: "%"
+    threshold_change_bp: 50
+    threshold_stale_days: 45
+
+  - id: monthly_housing_sales
+    name: 月度住宅销售面积
+    source: tjj
+    unit: "万平方米"
+    threshold_change_pct: 30
+    threshold_stale_days: 90
+
+  # ── 法拍 ──
+  - id: fapai_avg_discount_rate
+    name: 法拍房平均折价率
+    source: fapai
+    unit: "%"
+    threshold_change_bp: 500
+    threshold_stale_days: 30
+
+  # ── 租金（creprice） ──
+  - id: creprice_city_rent_avg
+    name: 全市平均整租单价
+    source: creprice
+    unit: "元/月/㎡"
+    threshold_change_pct: 5
+    threshold_stale_days: 45
+
+  - id: creprice_city_yield_avg
+    name: 全市平均租金回报率
+    source: creprice
+    unit: "%"
+    threshold_change_bp: 20
+    threshold_stale_days: 45

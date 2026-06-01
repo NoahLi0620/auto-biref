@@ -1,0 +1,16 @@
+# 日报推送配置
+# 支持两个渠道，至少配置一个即可
+
+serverchan:
+  # Server 酱 SendKey，从 https://sct.ftqq.com 获取
+  # 也可通过环境变量 SCT_SEND_KEY 设置
+  send_key: "your_sct_key_here"
+
+email:
+  # SMTP 邮件推送
+  # 也可通过环境变量 SMTP_HOST / SMTP_PORT / SMTP_USER / SMTP_PASS / SMTP_TO 设置
+  host: ""
+  port: 465
+  user: ""
+  password: ""
+  to: ""
